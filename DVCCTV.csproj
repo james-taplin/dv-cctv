@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DVCCTV</AssemblyName>
+    <Version>0.9.0</Version>
+    <DVRoot Condition="'$(DVRoot)' == ''">B:\SteamLibrary\steamapps\common\Derail Valley</DVRoot>
+    <Managed>$(DVRoot)\DerailValley_Data\Managed</Managed>
+    <CustomItemMod>$(DVRoot)\Mods\custom_item_mod</CustomItemMod>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(Managed)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="DV.Utils" HintPath="$(Managed)\DV.Utils.dll" Private="false" />
+    <Reference Include="DV.CabControls.Spec" HintPath="$(Managed)\DV.CabControls.Spec.dll" Private="false" />
+    <Reference Include="DV.Inventory" HintPath="$(Managed)\DV.Inventory.dll" Private="false" />
+    <Reference Include="WorldStreamer" HintPath="$(Managed)\WorldStreamer.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(Managed)\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(Managed)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(Managed)\UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="UnityModManager" HintPath="$(Managed)\UnityModManager\UnityModManager.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(Managed)\UnityModManager\0Harmony.dll" Private="false" />
+    <Reference Include="custom_item_mod" HintPath="$(CustomItemMod)\custom_item_mod.dll" Private="false" />
+    <Reference Include="custom_item_components" HintPath="$(CustomItemMod)\custom_item_components.dll" Private="false" />
+    <Reference Include="DVTV" HintPath="$(DVRoot)\Mods\DVTV\DVTV.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="PackageMod" DependsOnTargets="Build">
+    <MakeDir Directories="$(IntermediateOutputPath)mod-package/DVCCTV;dist" />
+    <Copy SourceFiles="$(TargetPath);Info.json;README.md" DestinationFolder="$(IntermediateOutputPath)mod-package/DVCCTV" />
+    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)mod-package"
+                  DestinationFile="dist/DVCCTV-$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>
