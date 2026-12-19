@@ -3,7 +3,7 @@
     <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AssemblyName>DVCCTV</AssemblyName>
-    <Version>0.9.0</Version>
+    <Version>0.9.1</Version>
     <DVRoot Condition="'$(DVRoot)' == ''">B:\SteamLibrary\steamapps\common\Derail Valley</DVRoot>
     <Managed>$(DVRoot)\DerailValley_Data\Managed</Managed>
     <CustomItemMod>$(DVRoot)\Mods\custom_item_mod</CustomItemMod>

@@ -1,4 +1,4 @@
-# DV CCTV 0.9.0
+# DV CCTV 0.9.1
 
 Placeable colour and black-and-white CCTV cameras for Derail Valley. Use the same gadget placement and empty-hand removal as the Rail-Rider rack. Each lens points straight out from the mounted face and sends a local channel to DVTV.
 
@@ -12,7 +12,7 @@ The colour camera has a cream enamel housing, petrol-blue sunshield and a colour
 
 ## Test in Derail Valley
 
-1. Install `DVCCTV-0.9.0.zip` using Unity Mod Manager. In a loaded game, open UMM, expand **DV CCTV**, and click **Add full-size DVTV set**, **Add colour camera**, or **Add black-and-white camera**. Each click adds one item if there is room in your inventory.
+1. Install `DVCCTV-0.9.1.zip` using Unity Mod Manager. In a loaded game, open UMM, expand **DV CCTV**, and click **Add full-size DVTV set**, **Add colour camera**, or **Add black-and-white camera**. Each click adds one item if there is room in your inventory.
 2. Mount the camera on a valid locomotive surface with the lens facing the view you want. Use the same placement action as the Rail-Rider rack.
 3. Switch on a full-size DVTV set, copy the channel URL, then hold **MENU** for three seconds or choose **CHANNELS → PASTE LINK**. The camera needs to be mounted before tuning. Allow about 15 seconds for the first picture in this prototype.
 4. Check that the picture is upright, has the expected colour or greyscale, and updates as the locomotive moves. Check whether the delay is acceptable for the intended view, then remove the camera with an empty hand and verify that the feed stops. Remount it, retune the TV if necessary, and check the camera and channel after saving and reloading.
@@ -46,4 +46,4 @@ The 0.1.4 models were rendered from the game's model code in a standalone Unity 
 
 ## Build
 
-Run `dotnet build DVCCTV.csproj -c Release -t:PackageMod`. Set `-p:DVRoot="path to Derail Valley"` for a different game installation. The build references the game's managed assemblies, Custom Item Mod and DVTV 0.9.8b. The ZIP is written to `dist/DVCCTV-0.9.0.zip`.
+Run `dotnet build DVCCTV.csproj -c Release -t:PackageMod`. Set `-p:DVRoot="path to Derail Valley"` for a different game installation. The build references the game's managed assemblies, Custom Item Mod and DVTV 0.9.8b. The ZIP is written to `dist/DVCCTV-0.9.1.zip`.
