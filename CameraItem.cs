@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Reflection;
 using custom_item_mod;
 using DV.Customization.Gadgets;
@@ -37,11 +38,14 @@ namespace DVCCTV
             {
                 var item = new GameObject(monochrome ? "DVCCTV_MonochromeCamera" : "DVCCTV_ColourCamera");
                 item.transform.SetParent(holder.transform, false);
-                var gadget = new GameObject("CameraGadget");
-                gadget.transform.SetParent(item.transform, false);
+                var model = new GameObject("CameraModel");
+                model.transform.SetParent(item.transform, false);
+                CameraModel.Build(model.transform, monochrome);
 
-                CameraModel.Build(gadget.transform, monochrome);
-
+                // GadgetItem instantiates the mounted gadget separately. A gadget collider
+                // inside the loose item would let the empty hand try to remove an unlinked camera.
+                var gadget = Object.Instantiate(model, holder.transform, false);
+                gadget.name = "CameraGadget";
                 var proxy = gadget.AddComponent<CameraProxy>();
                 proxy.Monochrome = monochrome;
                 proxy.boundsCenter = BoundsCenter;
@@ -59,8 +63,11 @@ namespace DVCCTV
                     Price = 300,
                     ShelfBounds = new Vector3(0.20f, 0.16f, 0.25f)
                 };
-                var icon = CreateIcon(monochrome);
-                var camera = new CustomItem(info, item, icon, icon);
+                CreateIcons(monochrome, out var icon, out var dropped);
+                var camera = new CustomItem(info, item, icon, dropped);
+                // The external gadget reference survives item cloning. Keep its template
+                // alongside the item under Custom Item Mod's inactive prefab root.
+                gadget.transform.SetParent(camera.ItemPrefab.transform.parent, false);
                 PlaceShelfPreview(camera);
                 return camera;
             }
@@ -106,32 +113,33 @@ namespace DVCCTV
             box.size = BoundsSize;
         }
 
-        private static Sprite CreateIcon(bool monochrome)
+        private static void CreateIcons(bool monochrome, out Sprite standard, out Sprite dropped)
         {
-            const int size = 32;
-            var pixels = new Color32[size * size];
-            var body = monochrome ? new Color32(70, 73, 76, 255) : new Color32(220, 217, 188, 255);
-            var trim = monochrome ? new Color32(154, 114, 67, 255) : new Color32(25, 76, 97, 255);
-            var glass = monochrome ? new Color32(144, 160, 96, 255) : new Color32(81, 156, 183, 255);
-            for (int y = 8; y <= 24; y++)
-            for (int x = 3; x <= 28; x++)
+            var file = monochrome ? "black-and-white-camera.png" : "colour-camera.png";
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            using (var stream = typeof(CameraItem).Assembly.GetManifestResourceStream("DVCCTV.Icons." + file))
+            using (var reader = new BinaryReader(stream ?? throw new FileNotFoundException(file)))
             {
-                if (monochrome)
-                {
-                    if (x > 8 && (y < 10 || y > 22))
-                        continue;
-                    pixels[y * size + x] = x < 7 || x is 23 or 24 ? trim : x >= 25 && y >= 13 && y <= 19 ? glass : body;
-                }
-                else
-                {
-                    pixels[y * size + x] = y >= 21 || x < 7 ? trim : x >= 24 && y >= 12 && y <= 18 ? glass : body;
-                }
+                if (!texture.LoadImage(reader.ReadBytes((int)stream.Length)))
+                    throw new InvalidDataException("Invalid camera icon " + file);
             }
 
-            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            texture.SetPixels32(pixels);
-            texture.Apply(false, true);
-            return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+            // Match Rail-Rider's faded greyscale slot for a dropped item.
+            var pixels = texture.GetPixels32();
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                var p = pixels[i];
+                var grey = (byte)((30 * p.r + 59 * p.g + 11 * p.b) / 100);
+                pixels[i] = new Color32(grey, grey, grey, (byte)(p.a * 0.4f));
+            }
+            var faded = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
+            faded.SetPixels32(pixels);
+            faded.Apply(false, true);
+
+            var rect = new Rect(0, 0, texture.width, texture.height);
+            var pivot = new Vector2(0.5f, 0.5f);
+            standard = Sprite.Create(texture, rect, pivot);
+            dropped = Sprite.Create(faded, rect, pivot);
         }
     }
 }

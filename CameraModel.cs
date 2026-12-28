@@ -113,10 +113,11 @@ namespace DVCCTV
             if (enamel != null)
                 return;
 
-            var grain = Texture("Powder coat grain", 64, 64, (x, y) =>
+            // Keep the original average tint without a repeating coordinate pattern.
+            var noise = new System.Random(904);
+            var grain = Texture("Powder coat grain", 128, 128, (x, y) =>
             {
-                int hash = (x * 127 + y * 401) ^ ((x + y * 64) * 89);
-                byte value = (byte)(228 + (hash & 23));
+                byte value = (byte)noise.Next(237, 243);
                 return new Color32(value, value, value, 255);
             });
             enamel = Material("Warm enamel", new Color32(220, 217, 188, 255), .37f, 0f, grain);

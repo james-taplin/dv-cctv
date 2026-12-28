@@ -3,7 +3,7 @@
     <TargetFramework>net48</TargetFramework>
     <LangVersion>latest</LangVersion>
     <AssemblyName>DVCCTV</AssemblyName>
-    <Version>0.9.1</Version>
+    <Version>0.9.3</Version>
     <DVRoot Condition="'$(DVRoot)' == ''">B:\SteamLibrary\steamapps\common\Derail Valley</DVRoot>
     <Managed>$(DVRoot)\DerailValley_Data\Managed</Managed>
     <CustomItemMod>$(DVRoot)\Mods\custom_item_mod</CustomItemMod>
@@ -16,6 +16,8 @@
     <Reference Include="WorldStreamer" HintPath="$(Managed)\WorldStreamer.dll" Private="false" />
     <Reference Include="UnityEngine" HintPath="$(Managed)\UnityEngine.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(Managed)\UnityEngine.CoreModule.dll" Private="false" />
+    <EmbeddedResource Include="Icons/*.png" LogicalName="DVCCTV.Icons.%(Filename)%(Extension)" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(Managed)\UnityEngine.ImageConversionModule.dll" Private="false" />
     <Reference Include="UnityEngine.IMGUIModule" HintPath="$(Managed)\UnityEngine.IMGUIModule.dll" Private="false" />
     <Reference Include="UnityEngine.PhysicsModule" HintPath="$(Managed)\UnityEngine.PhysicsModule.dll" Private="false" />
     <Reference Include="UnityModManager" HintPath="$(Managed)\UnityModManager\UnityModManager.dll" Private="false" />

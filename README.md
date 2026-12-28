@@ -1,4 +1,4 @@
-# DV CCTV 0.9.1
+# DV CCTV 0.9.3
 
 Placeable colour and black-and-white CCTV cameras for Derail Valley. Use the same gadget placement and empty-hand removal as the Rail-Rider rack. Each lens points straight out from the mounted face and sends a local channel to DVTV.
 
@@ -12,7 +12,7 @@ The colour camera has a cream enamel housing, petrol-blue sunshield and a colour
 
 ## Test in Derail Valley
 
-1. Install `DVCCTV-0.9.1.zip` using Unity Mod Manager. In a loaded game, open UMM, expand **DV CCTV**, and click **Add full-size DVTV set**, **Add colour camera**, or **Add black-and-white camera**. Each click adds one item if there is room in your inventory.
+1. Install `DVCCTV-0.9.3.zip` using Unity Mod Manager. In a loaded game, open UMM, expand **DV CCTV**, and click **Add full-size DVTV set**, **Add colour camera**, or **Add black-and-white camera**. Each click adds one item if there is room in your inventory.
 2. Mount the camera on a valid locomotive surface with the lens facing the view you want. Use the same placement action as the Rail-Rider rack.
 3. Switch on a full-size DVTV set, copy the channel URL, then hold **MENU** for three seconds or choose **CHANNELS → PASTE LINK**. The camera needs to be mounted before tuning. Allow about 15 seconds for the first picture in this prototype.
 4. Check that the picture is upright, has the expected colour or greyscale, and updates as the locomotive moves. Check whether the delay is acceptable for the intended view, then remove the camera with an empty hand and verify that the feed stops. Remount it, retune the TV if necessary, and check the camera and channel after saving and reloading.
@@ -34,9 +34,23 @@ With both cameras mounted, compare FPS with the TV off, on each CCTV channel and
 
 Capture uses asynchronous GPU readback with up to two requests outstanding per camera. The start message reports the readback mode. Unsupported devices use synchronous capture. A readback failure logs a warning and switches that camera to synchronous capture. In-game performance and tuning await testing by James.
 
+## Inventory thumbnails in 0.9.3
+
+The DLL embeds transparent 256 × 256 renders of both 0.9.2 models from the standalone Unity 2019.4.40f1 preview project. Custom Item Mod uses the full-colour render for the standard slot and a faded greyscale version for the dropped slot. In-game verification by James is pending. Stow both cameras and check the blue sunshield and bronze lens ring are easy to distinguish. Drop and recover each camera to check the slot appearance.
+
 ## Shop display
 
 Both shop previews face the aisle and sit centred on the shelf with 25 mm of clearance at the front edge. The separate preview transform keeps the mounting pivot on the back plate during gameplay. Check both cameras in a shop and after mounting in Derail Valley.
+
+## Surface finish in 0.9.2
+
+Both cameras use finer, lower-contrast grain with the same average tint. The paint colours, labels and lens coatings are unchanged. Check the flat panels under shop lighting in game.
+
+## Camera pickup in 0.9.1
+
+Loose cameras now have only the world-item pickup collider. The mounted gadget has its own separate prefab. Previously the empty hand could target an unlinked gadget inside the loose camera, play the removal sound and pass a null removal result to `GadgetHandNonVR.TryGrab`. This matches the reported red highlight and exceptions. The original log is unavailable, so the count attributable to CCTV and the wider slowdown remain unconfirmed.
+
+James's in-game check is pending. Buy one of each camera, pick each up from the counter, stow it, then drop and pick it up again. Check for immediate pickup without a red removal highlight, repeated sounds or new `TryGrab` exceptions. Mount each camera and confirm empty-hand removal still works.
 
 ## Validation
 
@@ -46,4 +60,4 @@ The 0.1.4 models were rendered from the game's model code in a standalone Unity 
 
 ## Build
 
-Run `dotnet build DVCCTV.csproj -c Release -t:PackageMod`. Set `-p:DVRoot="path to Derail Valley"` for a different game installation. The build references the game's managed assemblies, Custom Item Mod and DVTV 0.9.8b. The ZIP is written to `dist/DVCCTV-0.9.1.zip`.
+Run `dotnet build DVCCTV.csproj -c Release -t:PackageMod`. Set `-p:DVRoot="path to Derail Valley"` for a different game installation. The build references the game's managed assemblies, Custom Item Mod and DVTV 0.9.8b. The ZIP is written to `dist/DVCCTV-0.9.3.zip`.
